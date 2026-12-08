@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="fa-AF" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ثبت حواله جدید — صرافی همگام</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   پالت رنگی
+   ============================================================ */
+:root{
+  --primary:#059669;
+  --primary-hover:#047857;
+  --primary-soft:#ECFDF5;
+  --primary-line:#A7F3D0;
+  --primary-text:#065F46;
+  --primary-glow:rgba(5,150,105,.28);
+
+  --sidebar:#0F172A;
+  --sidebar-surface:#1E293B;
+  --sidebar-text:#94A3B8;
+  --sidebar-text-hover:#E2E8F0;
+
+  --bg:#F8FAFC;
+  --surface:#FFFFFF;
+  --surface-2:#F8FAFC;
+  --surface-3:#F1F5F9;
+
+  --text:#0F172A;
+  --text-soft:#334155;
+  --muted:#64748B;
+  --line:#E2E8F0;
+  --line-strong:#CBD5E1;
+
+  --success:#16A34A;
+  --success-soft:#F0FDF4;
+  --success-line:#BBF7D0;
+  --success-text:#15803D;
+
+  --danger:#DC2626;
+  --danger-soft:#FEF2F2;
+  --danger-line:#FECACA;
+  --danger-text:#B91C1C;
+
+  --warning:#F59E0B;
+  --warning-soft:#FFFBEB;
+  --warning-line:#FDE68A;
+  --warning-text:#B45309;
+
+  --info:#2563EB;
+  --info-soft:#EFF6FF;
+  --info-line:#BFDBFE;
+  --info-text:#1D4ED8;
+
+  --commission:#7C3AED;
+  --commission-soft:#F5F3FF;
+  --commission-line:#DDD6FE;
+  --commission-text:#6D28D9;
+
+  --radius-sm:10px;
+  --radius:14px;
+  --radius-lg:18px;
+  --radius-xl:24px;
+  --radius-full:999px;
+
+  --shadow-xs:0 1px 2px rgba(15,23,42,.04);
+  --shadow-sm:0 2px 4px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.04);
+  --shadow-md:0 6px 18px -4px rgba(15,23,42,.08),0 2px 6px -2px rgba(15,23,42,.05);
+  --shadow-lg:0 22px 48px -16px rgba(15,23,42,.16),0 8px 18px -6px rgba(15,23,42,.08);
+  --shadow-glow:0 12px 32px -8px rgba(5,150,105,.38);
+
+  --font:"Vazirmatn","Segoe UI",Tahoma,sans-serif;
+  --transition:220ms cubic-bezier(.4,0,.2,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;font-family:var(--font);font-size:14px;line-height:1.7;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 620px at 100% -15%,rgba(5,150,105,.10),transparent 55%),
+    radial-gradient(900px 520px at -15% 110%,rgba(37,99,235,.08),transparent 55%),
+    radial-gradient(700px 400px at 50% 50%,rgba(124,58,237,.04),transparent 65%),
+    var(--bg);
+  background-attachment:fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  font-feature-settings:"ss01" on,"ss02" on;
+  padding:26px 16px 60px;
+  overflow-x:hidden;
+}
+
+/* ============================================================
+   ستاره‌های پس‌زمینه (دکوراتیو)
+   ============================================================ */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%,rgba(5,150,105,.12) 50%,transparent 50%),
+    radial-gradient(2px 2px at 80% 15%,rgba(37,99,235,.10) 50%,transparent 50%),
+    radial-gradient(1.5px 1.5px at 65% 80%,rgba(124,58,237,.10) 50%,transparent 50%),
+    radial-gradient(1.5px 1.5px at 15% 75%,rgba(5,150,105,.08) 50%,transparent 50%);
+  background-size:600px 600px;
+  opacity:.6;
+  animation:floatStars 30s linear infinite;
+}
+@keyframes floatStars{
+  from{background-position:0 0,0 0,0 0,0 0}
+  to{background-position:600px 600px,-600px 600px,400px -400px,-400px -400px}
+}
+
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.35;letter-spacing:-.015em}
+p{margin:0 0 8px}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+i[data-lucide]{display:inline-flex;flex-shrink:0}
+[hidden]{display:none!important}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.page{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+
+/* ============================================================
+   نوار برند — شیشه‌ای با گرادیان
+   ============================================================ */
+.brandbar{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 22px;margin-bottom:26px;
+  background:linear-gradient(135deg,rgba(15,23,42,.98) 0%,#0B1120 100%);
+  border-radius:var(--radius-xl);
+  box-shadow:0 20px 48px -16px rgba(15,23,42,.45),inset 0 1px 0 rgba(255,255,255,.06);
+  position:relative;overflow:hidden;
+  animation:fadeDown .6s var(--ease-out) both;
+}
+.brandbar::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 0% 0%,rgba(5,150,105,.28),transparent 50%),
+    radial-gradient(circle at 100% 100%,rgba(124,58,237,.20),transparent 50%);
+}
+.brandbar::after{
+  content:"";position:absolute;inset-block:0;inset-inline-start:-100%;
+  width:60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);
+  animation:shine 6s ease-in-out infinite;
+}
+@keyframes shine{
+  0%,100%{inset-inline-start:-100%}
+  50%{inset-inline-start:120%}
+}
+.brandbar .logo{
+  width:46px;height:46px;display:grid;place-items:center;
+  border-radius:13px;
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-hover) 100%);
+  color:#fff;flex-shrink:0;position:relative;
+  box-shadow:0 8px 20px var(--primary-glow),inset 0 1px 0 rgba(255,255,255,.30);
+  animation:logoPulse 3s ease-in-out infinite;
+}
+@keyframes logoPulse{
+  0%,100%{box-shadow:0 8px 20px var(--primary-glow),inset 0 1px 0 rgba(255,255,255,.30)}
+  50%{box-shadow:0 12px 28px rgba(5,150,105,.50),inset 0 1px 0 rgba(255,255,255,.30)}
+}
+.brandbar .logo i{width:22px;height:22px}
+.brandbar .name{
+  display:flex;flex-direction:column;font-weight:800;font-size:15.5px;
+  color:var(--sidebar-text-hover);line-height:1.25;position:relative;
+}
+.brandbar .name small{font-weight:400;font-size:11px;color:var(--sidebar-text);margin-top:2px;letter-spacing:.02em}
+.brandbar .live{
+  margin-inline-start:auto;display:flex;align-items:center;gap:8px;
+  font-size:11.5px;color:var(--sidebar-text);position:relative;
+  padding:7px 15px;border-radius:var(--radius-full);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.brandbar .dot{
+  width:8px;height:8px;border-radius:50%;background:var(--success);
+  box-shadow:0 0 0 3px rgba(22,163,74,.25);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(22,163,74,.25)}
+  50%{box-shadow:0 0 0 7px rgba(22,163,74,.04)}
+}
+
+/* ============================================================
+   عنوان صفحه
+   ============================================================ */
+.page-top{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  flex-wrap:wrap;margin-bottom:24px;
+  animation:fadeUp .7s var(--ease-out) .08s both;
+}
+.page-top h1{
+  font-size:26px;margin-bottom:5px;font-weight:800;letter-spacing:-.035em;
+  background:linear-gradient(135deg,var(--text) 0%,var(--primary-text) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.page-top p{color:var(--muted);font-size:13px;margin:0}
+.page-top .actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ============================================================
+   کارت شمارهٔ حواله — لوکس
+   ============================================================ */
+.ref-card{
+  background:linear-gradient(135deg,#059669 0%,#047857 40%,#065F46 100%);
+  border:0;color:#fff;border-radius:var(--radius-xl);
+  padding:26px 30px;margin-bottom:24px;
+  position:relative;overflow:hidden;
+  box-shadow:0 26px 56px -16px rgba(5,150,105,.50),0 10px 22px -8px rgba(5,150,105,.28);
+  display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+  animation:fadeUp .7s var(--ease-out) .16s both;
+}
+.ref-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 10% 0%,rgba(255,255,255,.22),transparent 45%),
+    radial-gradient(circle at 100% 100%,rgba(124,58,237,.32),transparent 50%);
+}
+.ref-card::after{
+  content:"";position:absolute;inset-inline-end:-90px;top:-90px;
+  width:280px;height:280px;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:
+    0 0 0 36px rgba(255,255,255,.045),
+    0 0 0 72px rgba(255,255,255,.028),
+    0 0 0 108px rgba(255,255,255,.016);
+  animation:spinRing 20s linear infinite;
+}
+@keyframes spinRing{
+  to{transform:rotate(360deg)}
+}
+.ref-icon{
+  width:60px;height:60px;border-radius:16px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+  display:grid;place-items:center;flex-shrink:0;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20);
+}
+.ref-icon i{width:28px;height:28px;color:#fff}
+.ref-text{display:flex;flex-direction:column;gap:3px;position:relative}
+.ref-text small{font-size:11.5px;color:rgba(255,255,255,.82);font-weight:500;letter-spacing:.04em}
+.ref-text strong{
+  font-size:32px;font-weight:800;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;color:#fff;
+  text-shadow:0 2px 4px rgba(0,0,0,.12);
+  font-family:var(--font);
+}
+.ref-meta{
+  margin-inline-start:auto;position:relative;
+  display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+  font-size:12px;color:rgba(255,255,255,.88);
+}
+.ref-meta b{color:#fff;font-weight:700}
+.ref-meta .chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 14px;border-radius:var(--radius-full);
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);
+  font-size:11px;font-weight:600;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+
+/* ============================================================
+   کارت فرم — شیشه‌ای لوکس
+   ============================================================ */
+.card{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(226,232,240,.9);
+  border-radius:var(--radius-xl);
+  padding:30px 32px;
+  margin-bottom:20px;
+  box-shadow:0 24px 56px -20px rgba(15,23,42,.14),0 8px 20px -8px rgba(15,23,42,.06);
+  transition:box-shadow var(--transition);
+  animation:fadeUp .7s var(--ease-out) .24s both;
+  position:relative;
+}
+.card:hover{box-shadow:0 30px 64px -20px rgba(15,23,42,.18),0 10px 24px -8px rgba(15,23,42,.08)}
+
+.card-head{
+  display:flex;align-items:center;gap:13px;margin-bottom:24px;
+  padding-bottom:18px;border-bottom:1px solid var(--line);
+}
+.card-head .icon-badge{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--primary-soft) 0%,#D1FAE5 100%);
+  color:var(--primary);flex-shrink:0;
+  box-shadow:0 4px 12px rgba(5,150,105,.15),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.card-head .icon-badge i{width:19px;height:19px}
+.card-head h2{font-size:16px;font-weight:700}
+.card-head .muted{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+
+/* ============================================================
+   دکمه‌ها
+   ============================================================ */
+.button{
+  display:inline-flex;align-items:center;gap:7px;padding:10px 18px;
+  border-radius:var(--radius);border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--text);
+  font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
+  transition:all var(--transition);box-shadow:var(--shadow-xs);
+}
+.button:hover{background:var(--surface-3);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.button:active{transform:translateY(0);box-shadow:none}
+.button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+.button i{width:15px;height:15px}
+
+.button.primary{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-hover) 100%);
+  border-color:transparent;color:#fff;border-radius:var(--radius-full);
+  padding:12px 28px;font-size:13.5px;font-weight:700;
+  box-shadow:0 10px 26px var(--primary-glow),inset 0 1px 0 rgba(255,255,255,.22);
+  position:relative;overflow:hidden;
+}
+.button.primary::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);
+  transform:translateX(-100%);
+  transition:transform .6s var(--ease-out);
+}
+.button.primary:hover::before{transform:translateX(100%)}
+.button.primary:hover{
+  background:linear-gradient(135deg,var(--primary-hover) 0%,#065F46 100%);
+  box-shadow:0 14px 32px var(--primary-glow),inset 0 1px 0 rgba(255,255,255,.22);
+}
+
+.button.ghost{background:transparent;border-color:var(--line-strong);color:var(--text-soft);border-radius:var(--radius-full)}
+.button.ghost:hover{background:var(--surface-3);color:var(--text);border-color:var(--muted)}
+
+/* ============================================================
+   فرم
+   ============================================================ */
+.form-section{margin-bottom:30px;position:relative}
+.form-section:last-of-type{margin-bottom:0}
+
+.form-section-title{
+  display:flex;align-items:center;gap:10px;
+  font-size:12.5px;font-weight:700;color:var(--text);
+  margin-bottom:16px;letter-spacing:.02em;
+  padding-bottom:10px;border-bottom:1px dashed var(--line);
+}
+.form-section-title .icon-wrap{
+  width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  background:var(--primary-soft);color:var(--primary);
+  flex-shrink:0;
+}
+.form-section-title .icon-wrap i{width:14px;height:14px}
+.form-section-title .count{
+  margin-inline-start:auto;font-size:10.5px;color:var(--muted);
+  background:var(--surface-3);padding:3px 11px;border-radius:var(--radius-full);
+  font-weight:600;letter-spacing:0;
+}
+
+.fields{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.fields .wide{grid-column:1/-1}
+
+.fields label{
+  display:flex;flex-direction:column;gap:7px;
+  font-size:12px;color:var(--text-soft);font-weight:600;
+  position:relative;
+}
+
+.field{
+  width:100%;padding:12px 16px;
+  border:1.5px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);color:var(--text);font-size:13.5px;outline:none;
+  transition:all var(--transition);font-family:inherit;
+  font-weight:500;
+}
+.field::placeholder{color:var(--muted);opacity:.65;font-weight:400}
+.field:hover{border-color:var(--line-strong)}
+.field:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 4px var(--primary-glow),0 4px 12px -2px rgba(5,150,105,.12);
+  background:var(--surface);
+  transform:translateY(-1px);
+}
+.field[disabled]{background:var(--surface-3);cursor:not-allowed}
+textarea.field{resize:vertical;min-height:90px;line-height:1.9;padding-top:13px}
+
+.req{color:var(--danger);margin-inline-start:3px;font-weight:700}
+
+/* ============================================================
+   کادر مبلغ — دو ستونه لوکس
+   ============================================================ */
+.amount-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  padding:18px;
+  background:linear-gradient(135deg,#F8FAFC 0%,#F1F5F9 100%);
+  border-radius:var(--radius-lg);
+  border:1px solid var(--line);
+  position:relative;overflow:hidden;
+}
+.amount-grid::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 0%,rgba(5,150,105,.05),transparent 60%);
+}
+.amount-box{
+  display:flex;flex-direction:column;gap:8px;
+  padding:16px 18px;background:var(--surface);border-radius:var(--radius);
+  border:1.5px solid var(--line);
+  transition:all var(--transition);
+  position:relative;overflow:hidden;
+}
+.amount-box::before{
+  content:"";position:absolute;inset-block:0;inset-inline-start:0;
+  width:4px;border-radius:0 4px 4px 0;
+  transition:width var(--transition);
+}
+.amount-box.afn::before{background:linear-gradient(180deg,var(--primary),var(--primary-hover))}
+.amount-box.irr::before{background:linear-gradient(180deg,var(--warning),#B45309)}
+.amount-box:focus-within{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.amount-box.afn:focus-within{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-glow),var(--shadow-md)}
+.amount-box.irr:focus-within{border-color:var(--warning);box-shadow:0 0 0 4px rgba(245,158,11,.20),var(--shadow-md)}
+.amount-box:focus-within::before{width:5px}
+
+.amount-box .label{
+  display:flex;align-items:center;gap:7px;
+  font-size:11.5px;color:var(--muted);font-weight:600;
+}
+.amount-box .label .flag{
+  width:9px;height:9px;border-radius:50%;
+  box-shadow:0 0 0 3px rgba(0,0,0,.04);
+}
+.amount-box.afn .label .flag{background:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.amount-box.irr .label .flag{background:var(--warning);box-shadow:0 0 0 3px var(--warning-soft)}
+.amount-box input{
+  border:0;background:transparent;padding:0;
+  font-size:22px;font-weight:800;color:var(--text);
+  outline:none;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  width:100%;line-height:1.2;
+}
+.amount-box input::placeholder{font-weight:500;color:var(--muted);font-size:16px;opacity:.5}
+.amount-box .currency-tag{
+  font-size:10.5px;color:var(--muted);font-weight:600;
+  align-self:flex-end;margin-top:-2px;letter-spacing:.03em;
+}
+
+/* ============================================================
+   Notice / Error / Toast
+   ============================================================ */
+.notice{
+  padding:13px 17px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--primary-soft) 0%,#D1FAE5 100%);
+  color:var(--primary-text);
+  font-size:12.5px;line-height:1.75;margin:14px 0;
+  border:1px solid var(--primary-line);
+  display:flex;gap:10px;align-items:flex-start;
+  box-shadow:0 2px 6px rgba(5,150,105,.06);
+}
+.notice i{width:16px;height:16px;flex-shrink:0;margin-top:2px;color:var(--primary)}
+
+.error{color:var(--danger);font-size:12.5px;min-height:16px;margin:10px 0;font-weight:600}
+.error:empty{display:none}
+
+#toast{
+  position:fixed;inset-inline:50%;bottom:26px;transform:translateX(50%);
+  z-index:100;padding:14px 24px;border-radius:var(--radius-full);
+  background:var(--text);color:var(--surface);
+  font-size:12.5px;font-weight:600;
+  box-shadow:0 20px 48px rgba(15,23,42,.32);
+  animation:toast-in 300ms var(--ease-out);
+  max-width:90vw;text-align:center;
+  display:flex;align-items:center;gap:9px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#toast.success{background:var(--success-text);color:#fff}
+#toast.danger{background:var(--danger-text);color:#fff}
+#toast i{width:16px;height:16px}
+@keyframes toast-in{
+  from{opacity:0;transform:translateX(50%) translateY(20px) scale(.92)}
+  to{opacity:1;transform:translateX(50%) translateY(0) scale(1)}
+}
+
+/* ============================================================
+   Dialog
+   ============================================================ */
+#dialog{
+  padding:0;border:0;background:transparent;
+  max-width:min(600px,92vw);width:100%;color:var(--text);margin:auto;
+}
+#dialog::backdrop{background:rgba(15,23,42,.60);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#dialogBody{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-xl);box-shadow:0 32px 80px rgba(15,23,42,.35);
+  overflow:hidden;max-height:88vh;display:flex;flex-direction:column;
+  animation:dialogIn .35s var(--ease-out);
+}
+@keyframes dialogIn{
+  from{opacity:0;transform:scale(.94) translateY(12px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.dialog-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:20px 26px;border-bottom:1px solid var(--line);
+  background:var(--surface-2);flex-shrink:0;
+}
+.dialog-head h2{font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:9px}
+.dialog-head h2::before{
+  content:"";width:4px;height:18px;border-radius:2px;
+  background:linear-gradient(180deg,var(--success),var(--success-text));
+  display:inline-block;
+}
+.dialog-content{padding:24px 26px;overflow-y:auto;flex:1;font-size:13px;line-height:2}
+.dialog-content .summary{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+  margin-top:16px;
+}
+.dialog-content .summary > div{
+  display:flex;flex-direction:column;gap:3px;
+  padding:12px 15px;background:var(--surface-2);
+  border-radius:var(--radius-sm);border:1px solid var(--line);
+  font-weight:700;font-size:13px;color:var(--text);
+  transition:all var(--transition);
+}
+.dialog-content .summary > div:hover{background:var(--surface-3)}
+.dialog-content .summary small{color:var(--muted);font-size:10.5px;font-weight:500;letter-spacing:.02em}
+.dialog-foot{
+  display:flex;align-items:center;justify-content:flex-end;gap:10px;
+  padding:18px 26px;border-top:1px solid var(--line);
+  background:var(--surface-2);flex-shrink:0;flex-wrap:wrap;
+}
+.icon-btn{
+  display:inline-grid;place-items:center;width:34px;height:34px;
+  border-radius:50%;background:transparent;border:1px solid transparent;
+  color:var(--text-soft);cursor:pointer;transition:all var(--transition);
+}
+.icon-btn:hover{background:var(--surface-3);color:var(--text);transform:rotate(90deg)}
+.icon-btn i{width:16px;height:16px}
+
+.pill{
+  display:inline-block;padding:4px 12px;border-radius:var(--radius-full);
+  font-size:11px;font-weight:700;white-space:nowrap;
+  background:var(--surface-3);color:var(--text-soft);
+}
+.pill.pending{background:var(--warning-soft);color:var(--warning-text);border:1px solid var(--warning-line)}
+
+/* ============================================================
+   انیمیشن‌های ورود
+   ============================================================ */
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:640px){
+  body{padding:14px 12px 44px}
+  .page-top h1{font-size:21px}
+  .card{padding:22px 18px}
+  .ref-card{padding:20px 22px;gap:16px}
+  .ref-text strong{font-size:24px}
+  .ref-meta{margin-inline-start:0;align-items:flex-start;width:100%}
+  .amount-grid{grid-template-columns:1fr;padding:14px}
+  .dialog-content .summary{grid-template-columns:1fr}
+  .form-section-title .count{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="page" id="page">
+
+  <!-- نوار برند -->
+  <div class="brandbar">
+    <span class="logo"><i data-lucide="arrow-left-right"></i></span>
+    <span class="name">صرافی همگام<small>سیستم مدیریت صرافی</small></span>
+    <span class="live"><span class="dot" id="liveDot"></span><span id="liveText">در حال اتصال…</span></span>
+  </div>
+
+  <!-- عنوان صفحه -->
+  <div class="page-top">
+    <div>
+      <h1>ثبت حواله جدید</h1>
+      <p>اطلاعات حواله را با دقت وارد کنید. شمارهٔ حواله به‌صورت خودکار توسط سیستم تعیین می‌شود.</p>
+    </div>
+    <div class="actions">
+      <a class="button ghost" href="#dashboard"><i data-lucide="layout-dashboard"></i>داشبورد</a>
+    </div>
+  </div>
+
+  <!-- کارت شمارهٔ حواله -->
+  <section class="ref-card">
+    <div class="ref-icon"><i data-lucide="hash"></i></div>
+    <div class="ref-text">
+      <small>شمارهٔ حواله (خودکار)</small>
+      <strong id="refNumber">HG-0000</strong>
+    </div>
+    <div class="ref-meta">
+      <span class="chip"><i data-lucide="calendar" style="width:12px;height:12px"></i><span id="refDate">—</span></span>
+      <span>صرافی همگام · <b id="refBranch">شعبهٔ مرکزی</b></span>
+    </div>
+  </section>
+
+  <!-- فرم اصلی -->
+  <section class="card">
+    <div class="card-head">
+      <span class="icon-badge"><i data-lucide="file-plus-2"></i></span>
+      <h2>مشخصات حواله</h2>
+      <span class="muted">فیلدهای ستاره‌دار الزامی هستند</span>
+    </div>
+
+    <form id="transferForm" autocomplete="off" novalidate>
+
+      <!-- بخش ۱: فرستنده -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <span class="icon-wrap"><i data-lucide="user-round"></i></span>
+          <span>مشخصات فرستنده</span>
+          <span class="count">۲ فیلد</span>
+        </div>
+        <div class="fields">
+          <label>نام فرستنده <span class="req">*</span>
+            <input class="field" name="sender" type="text" maxlength="120"
+                   placeholder="نام کامل فرستنده" required>
+          </label>
+          <label>نام پدر فرستنده <span class="req">*</span>
+            <input class="field" name="senderFather" type="text" maxlength="120"
+                   placeholder="نام پدر فرستنده" required>
+          </label>
+        </div>
+      </div>
+
+      <!-- بخش ۲: گیرنده -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <span class="icon-wrap"><i data-lucide="user-check"></i></span>
+          <span>مشخصات گیرنده</span>
+          <span class="count">۴ فیلد</span>
+        </div>
+        <div class="fields">
+          <label>نام گیرنده <span class="req">*</span>
+            <input class="field" name="receiver" type="text" maxlength="120"
+                   placeholder="نام کامل گیرنده" required>
+          </label>
+          <label>نام پدر گیرنده <span class="req">*</span>
+            <input class="field" name="receiverFather" type="text" maxlength="120"
+                   placeholder="نام پدر گیرنده" required>
+          </label>
+          <label>شماره تماس <span class="req">*</span>
+            <input class="field" name="phone" type="tel" maxlength="30" dir="ltr"
+                   placeholder="07xxxxxxxx" required>
+          </label>
+          <label>نمبر تذکره <span class="req">*</span>
+            <input class="field" name="tazkira" type="text" maxlength="40" dir="ltr"
+                   placeholder="شمارهٔ تذکره" required>
+          </label>
+        </div>
+      </div>
+
+      <!-- بخش ۳: مسیر -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <span class="icon-wrap"><i data-lucide="map-pin"></i></span>
+          <span>مسیر حواله</span>
+          <span class="count">۳ فیلد</span>
+        </div>
+        <div class="fields">
+          <label>کشور مبدأ <span class="req">*</span>
+            <select class="field" name="origin" id="originSelect" required></select>
+          </label>
+          <label>کشور مقصد <span class="req">*</span>
+            <select class="field" name="destination" id="destinationSelect" required></select>
+          </label>
+          <label class="wide">آدرس
+            <textarea class="field" name="address" rows="2" maxlength="300"
+                      placeholder="آدرس کامل گیرنده یا دفتر صرافی در مقصد"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <!-- بخش ۴: مبلغ -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <span class="icon-wrap"><i data-lucide="banknote"></i></span>
+          <span>مبلغ حواله</span>
+          <span class="count">۲ ارز</span>
+        </div>
+        <div class="amount-grid">
+          <div class="amount-box afn">
+            <div class="label"><span class="flag"></span>مبلغ به افغانی</div>
+            <input name="amountAfn" id="amountAfn" type="text"
+                   inputmode="decimal" maxlength="25" dir="ltr"
+                   placeholder="0.00">
+            <span class="currency-tag">AFN · افغانی</span>
+          </div>
+          <div class="amount-box irr">
+            <div class="label"><span class="flag"></span>مبلغ به تومان</div>
+            <input name="amountIrr" id="amountIrr" type="text"
+                   inputmode="decimal" maxlength="25" dir="ltr"
+                   placeholder="0.00">
+            <span class="currency-tag">IRT · تومان</span>
+          </div>
+        </div>
+        <div class="notice" style="margin-top:16px">
+          <i data-lucide="info"></i>
+          <span>حداقل یکی از دو مبلغ (افغانی یا تومان) باید وارد شود.</span>
+        </div>
+      </div>
+
+      <!-- بخش ۵: توضیحات -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <span class="icon-wrap"><i data-lucide="text"></i></span>
+          <span>توضیحات</span>
+        </div>
+        <label class="wide">توضیحات حواله
+          <textarea class="field" name="note" rows="3" maxlength="500"
+                    placeholder="در صورت نیاز توضیح اضافه بنویسید..."></textarea>
+        </label>
+      </div>
+
+      <p class="error" id="formError" role="alert"></p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px">
+        <button type="button" class="button ghost" id="resetBtn">
+          <i data-lucide="rotate-ccw"></i>پاک کردن فرم
+        </button>
+        <button type="submit" class="button primary" id="submitBtn">
+          <i data-lucide="save"></i>ذخیرهٔ حواله
+        </button>
+      </div>
+    </form>
+  </section>
+
+</div>
+
+<!-- Toast و Dialog -->
+<div id="toast" role="status" hidden></div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div id="dialogBody"></div>
+</dialog>
+
+<script>
+"use strict";
+
+/* ============================================================
+   آیکون‌های Lucide (درون‌خطی)
+   ============================================================ */
+window.__ICONS={
+  "arrow-left-right":'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+  "arrow-down-left":'<path d="M17 7 7 17"/><path d="M17 17H7V7"/>',
+  "arrow-up-right":'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  "layout-dashboard":'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+  "save":'<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
+  "rotate-ccw":'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  "info":'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  "x":'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  "check":'<path d="M20 6 9 17l-5-5"/>',
+  "circle-check":'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  "hash":'<line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/>',
+  "calendar":'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  "user-round":'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  "user-check":'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>',
+  "map-pin":'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  "banknote":'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+  "text":'<path d="M17 6.1H3"/><path d="M21 12.1H3"/><path d="M15.1 18H3"/>',
+  "file-plus-2":'<path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M3 15h6"/><path d="M6 12v6"/>'
+};
+window.lucide={
+  createIcons(){
+    document.querySelectorAll("i[data-lucide]").forEach(el=>{
+      if(el.firstElementChild)return;
+      const p=window.__ICONS[el.getAttribute("data-lucide")];
+      if(p)el.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+"</svg>";
+    });
+  }
+};
+
+/* ============================================================
+   پایگاه داده — Firebase Realtime Database
+   همان پایگاه دادهٔ «صرافی همگام» و «اجرا کننده» (مسیر: hamgam/main)
+   ============================================================ */
+window.cloudReady=new Promise((ok,fail)=>{window.__cloudOk=ok;window.__cloudFail=fail;
+  setTimeout(()=>fail(new Error("اتصال به سرویس Firebase برقرار نشد. اینترنت را بررسی کنید.")),20000);});
+
+const COUNTRIES=["افغانستان","ایران","پاکستان","ترکیه","امارات متحدهٔ عربی","عربستان سعودی","آلمان","ایالات متحده","عراق","تاجیکستان"];
+
+/* وضعیت زندهٔ پایگاه داده: شمارندهٔ حواله‌ها و تنظیمات صرافی */
+const META={seq:null,settings:{}};
+let CLOUD=null,READY=false,EVER_ONLINE=false;
+
+/* ============================================================
+   ابزارها
+   ============================================================ */
+const SESSION_USER={name:"مدیریت صرافی",role:"admin",active:1};
+const $=(id)=>document.getElementById(id);
+const icon=(name)=>`<i data-lucide="${name}"></i>`;
+const icons=()=>window.lucide?.createIcons();
+const escapeHTML=(v="")=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fa=new Intl.NumberFormat("fa-AF",{maximumFractionDigits:2});
+const fmt=n=>fa.format(n);
+const money=n=>fmt(n?n/100:0);
+
+const currentDay=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kabul",calendar:"gregory"}).format(new Date());
+const day=v=>v?String(v):currentDay();
+
+const digits=text=>String(text)
+  .replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c))
+  .replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c))
+  .replaceAll("٫",".");
+
+function numberInput(value){
+  const text=digits(value).trim();
+  return /^\d{1,3}(?:[,٬\s]\d{3})+(?:\.\d+)?$/.test(text)?text.replace(/[,٬\s]/g,""):text;
+}
+
+function amount(value,label="مبلغ"){
+  const n=Number(String(value??"").replace(/[,٬\s]/g,""));
+  if(!Number.isFinite(n)||n<=0||n>1e11)throw new Error(`${label} باید مثبت و حداکثر دارای دو رقم اعشار باشد.`);
+  const cents=Math.round(n*100);
+  if(Math.abs(n*100-cents)>1e-6)throw new Error(`${label} باید مثبت و حداکثر دارای دو رقم اعشار باشد.`);
+  return cents;
+}
+
+function randomHex(bytes=16){
+  const arr=new Uint8Array(bytes);crypto.getRandomValues(arr);
+  return Array.from(arr,b=>b.toString(16).padStart(2,"0")).join("");
+}
+const requestToken=()=>globalThis.crypto?.randomUUID?.()||randomHex(20);
+
+function clean(body,key,required=false){
+  const value=String(body?.[key]??"").trim();
+  if(value.length>500||(required&&!value))throw new Error("فیلدهای ضروری را تکمیل کنید.");
+  return value;
+}
+
+/* ============================================================
+   ثبت حواله (وارده) و ارسال به صف اجرا کننده
+   رکورد دقیقاً با همان قالبی ذخیره می‌شود که صرافی همگام می‌خواند
+   (father, nid, toman, ...) تا در همگام کامل نمایش داده شود.
+   ============================================================ */
+async function handleTransfer(body,user){
+  const minorAfn=body.amountAfn?amount(body.amountAfn,"مبلغ افغانی"):0;
+  const minorIrr=body.amountIrr?amount(body.amountIrr,"مبلغ تومان"):0;
+  if(!minorAfn&&!minorIrr)throw new Error("حداقل یکی از مبلغ افغانی یا تومان را وارد کنید.");
+
+  const data={
+    sender:clean(body,"sender",true),
+    senderFather:clean(body,"senderFather",true),
+    receiver:clean(body,"receiver",true),
+    father:clean(body,"receiverFather",true),
+    phone:clean(body,"phone",true),
+    nid:clean(body,"tazkira",true),
+    origin:clean(body,"origin",true),
+    destination:clean(body,"destination",true),
+    address:clean(body,"address"),
+    toman:minorIrr?String(body.amountIrr).trim():"",
+    note:clean(body,"note")
+  };
+
+  const primaryCode=minorAfn?"AFN":"IRT";
+  const primaryMinor=minorAfn||minorIrr;
+
+  const token=clean(body,"token",true);
+  if(!/^[A-Za-z0-9-]{20,64}$/.test(token))throw new Error("شناسهٔ عملیات معتبر نیست.");
+
+  if(!CLOUD)throw new Error("اتصال به پایگاه داده برقرار نیست.");
+  return CLOUD.createTransfer({
+    token,direction:"in",currency:primaryCode,amount:primaryMinor,
+    data,day:day(body.day),created_by:user.name
+  });
+}
+
+/* ============================================================
+   UI helpers
+   ============================================================ */
+let toastTimer;
+function toast(message,tone=""){
+  const el=$("toast");
+  el.innerHTML=`${tone==="success"?icon("circle-check"):tone==="danger"?"":""}<span>${escapeHTML(message)}</span>`;
+  el.className=tone;
+  el.hidden=false;
+  icons();
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.hidden=true,4400);
+}
+
+function openDialog(title,content,actions=""){
+  $("dialogBody").innerHTML=`
+    <div class="dialog-head">
+      <h2 id="dialogTitle">${escapeHTML(title)}</h2>
+      <button type="button" class="icon-btn" data-close="1" aria-label="بستن">${icon("x")}</button>
+    </div>
+    <div class="dialog-content">${content}</div>
+    ${actions?`<div class="dialog-foot">${actions}</div>`:""}
+  `;
+  if(!$("dialog").open)$("dialog").showModal();
+  icons();
+}
+function closeDialog(){if($("dialog").open)$("dialog").close();}
+
+/* ============================================================
+   پر کردن فرم
+   ============================================================ */
+function fillCountries(){
+  const opts=COUNTRIES.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+  $("originSelect").innerHTML=`<option value="">انتخاب کنید</option>${opts}`;
+  $("destinationSelect").innerHTML=`<option value="">انتخاب کنید</option>${opts}`;
+  $("originSelect").value="افغانستان";
+  $("destinationSelect").value="ایران";
+}
+
+function fillReference(){
+  const nextId=(META.seq&&META.seq.transfers)||1;
+  $("refNumber").textContent=`HG-${String(nextId).padStart(4,"0")}`;
+  const long=new Intl.DateTimeFormat("fa-AF",{
+    calendar:META.settings.calendar==="gregory"?"gregory":"persian",
+    weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"Asia/Kabul"
+  }).format(new Date());
+  $("refDate").textContent=long;
+  if(META.settings.name){
+    const el=document.querySelector(".brandbar .name");
+    if(el)el.firstChild.textContent=META.settings.name;
+  }
+  if(META.settings.branch)$("refBranch").textContent=META.settings.branch;
+}
+
+/* ============================================================
+   راه‌اندازی
+   ============================================================ */
+function setLive(text,state){
+  const t=$("liveText"),d=$("liveDot");
+  if(t)t.textContent=text;
+  if(!d)return;
+  const ok=state==="ok";
+  d.style.background=ok?"":(state==="err"?"var(--danger)":"var(--warning)");
+  d.style.boxShadow=ok?"":"0 0 0 3px rgba(245,158,11,.25)";
+  d.style.animation=ok?"":"none";
+}
+
+function connectCloud(){
+  const submitBtn=$("submitBtn");
+  submitBtn.disabled=true;
+  setLive("در حال اتصال به Firebase…","wait");
+  window.cloudReady.then(api=>{
+    CLOUD=api;
+    api.onStatus(on=>{
+      if(on)EVER_ONLINE=true;
+      setLive(on?"متصل به Firebase ✓":(EVER_ONLINE?"آفلاین · اتصال برقرار نیست":"در حال اتصال به Firebase…"),on?"ok":"wait");
+    });
+    api.watchMeta(m=>{
+      META.seq=m.seq;META.settings=m.settings||{};
+      fillReference();
+      READY=true;submitBtn.disabled=false;
+    },err=>{
+      const msg=api.friendly(err);
+      setLive("خطا در اتصال","err");
+      $("formError").textContent=msg;toast(msg,"danger");
+    });
+  }).catch(err=>{
+    setLive("اتصال ناموفق","err");
+    const msg=err.message||"اتصال به پایگاه داده ناموفق بود.";
+    $("formError").textContent=msg;toast(msg,"danger");
+  });
+}
+
+let pendingToken=null;
+
+function init(){
+  fillCountries();
+  fillReference();
+  icons();
+  connectCloud();
+
+  const form=$("transferForm");
+
+  ["phone","tazkira"].forEach(name=>{
+    const el=form.elements[name];
+    if(!el)return;
+    el.addEventListener("input",()=>{el.value=digits(el.value);});
+  });
+
+  $("resetBtn").addEventListener("click",()=>{
+    form.reset();
+    fillCountries();
+    pendingToken=null;
+    $("formError").textContent="";
+    fillReference();
+    toast("فرم پاک شد.","");
+  });
+
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const submitBtn=$("submitBtn");
+    const errorEl=$("formError");
+    errorEl.textContent="";
+    submitBtn.disabled=true;
+
+    const raw=Object.fromEntries(new FormData(form));
+    for(const key of ["amountAfn","amountIrr"]){
+      if(raw[key])raw[key]=numberInput(raw[key]);
+    }
+    /* شناسهٔ عملیات تا موفقیت ثابت می‌ماند تا در تلاش مجدد، حواله دوبار ثبت نشود */
+    raw.token=pendingToken||(pendingToken=requestToken());
+    raw.day=currentDay();
+
+    try{
+      const result=await handleTransfer(raw,SESSION_USER);
+      pendingToken=null;
+      if(!result.reused) void window.hawalaTelegram("registered",{id:Number(result.id),direction:"in",origin:raw.origin,destination:raw.destination,amount:raw.amountAfn||raw.amountIrr,currency:raw.amountAfn?"AFN":"IRT",toman:raw.amountIrr});
+      toast(`حواله با شمارهٔ HG-${fmt(result.id)} ثبت شد.`,"success");
+
+      const afnText=raw.amountAfn?`${money(Number(raw.amountAfn)*100)} افغانی`:"—";
+      const irrText=raw.amountIrr?`${money(Number(raw.amountIrr)*100)} تومان`:"—";
+
+      openDialog(
+        "حوالهٔ ثبت شد",
+        `<p>حوالهٔ <b>HG-${fmt(result.id)}</b> با موفقیت در سیستم ثبت شد.</p>
+         <div class="summary">
+           <div><small>فرستنده</small>${escapeHTML(raw.sender)} ولد ${escapeHTML(raw.senderFather)}</div>
+           <div><small>گیرنده</small>${escapeHTML(raw.receiver)} ولد ${escapeHTML(raw.receiverFather)}</div>
+           <div><small>شماره تماس</small>${escapeHTML(raw.phone)}</div>
+           <div><small>نمبر تذکره</small>${escapeHTML(raw.tazkira)}</div>
+           <div><small>مبدأ</small>${escapeHTML(raw.origin)}</div>
+           <div><small>مقصد</small>${escapeHTML(raw.destination)}</div>
+           <div><small>مبلغ افغانی</small>${afnText}</div>
+           <div><small>مبلغ تومان</small>${irrText}</div>
+           <div style="grid-column:1/-1"><small>وضعیت</small><span class="pill pending">در صف اجرا کننده</span></div>
+         </div>
+         ${result.reused?"<p style='margin-top:12px;color:var(--warning-text)'>این درخواست قبلاً ثبت شده بود؛ همان حوالهٔ قبلی بازگردانده شد.</p>":""}
+         ${result.queued===false?"<p style='margin-top:12px;color:var(--warning-text)'>ارسال به صف اجرا کننده ناموفق بود؛ با باز شدن صرافی همگام به‌صورت خودکار ارسال می‌شود.</p>":"<p style='margin-top:12px;color:var(--success-text)'>حواله به صف اجرا کننده ارسال شد.</p>"}`,
+        `<button type="button" class="button primary" data-close="1">${icon("check")}متوجه شدم</button>`
+      );
+
+      form.reset();
+      fillCountries();
+      fillReference();
+    }catch(err){
+      errorEl.textContent=err.message||"خطا در ثبت حواله.";
+      toast(err.message||"خطا در ثبت حواله.","danger");
+    }finally{
+      submitBtn.disabled=!READY;
+    }
+  });
+
+  document.addEventListener("click",e=>{
+    if(e.target.closest("[data-close]"))closeDialog();
+  });
+  $("dialog").addEventListener("click",e=>{
+    if(e.target===$("dialog"))closeDialog();
+  });
+}
+
+init();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getDatabase, ref, onValue, get, update, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAgMUhnELaUvF83bGIiW5mNtvDCVi-wOE4",
+  authDomain: "hamgam-srafi.firebaseapp.com",
+  databaseURL: "https://hamgam-srafi-default-rtdb.firebaseio.com",
+  projectId: "hamgam-srafi",
+  storageBucket: "hamgam-srafi.firebasestorage.app",
+  messagingSenderId: "766857243250",
+  appId: "1:766857243250:web:9423eed00ed5d9c06470eb"
+};
+
+try {
+  const db = getDatabase(initializeApp(firebaseConfig));
+  const BASE = "hamgam/main/";            /* همان مسیر صرافی همگام */
+  const num = x => Number(x) || 0;
+  const sk = k => String(k).replace(/[.$#\[\]\/]/g, "_");
+  const canon = v => JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x)
+    ? Object.fromEntries(Object.keys(x).sort().map(y => [y, x[y]])) : x);
+  const metaJ = (val, k) => { try { const j = val && val[k] && val[k].j; return j ? JSON.parse(j) : null; } catch { return null; } };
+
+  const friendly = e => e && /permission_denied|permission-denied/i.test((e.code || "") + " " + (e.message || ""))
+    ? "دسترسی به پایگاه داده رد شد. در Firebase بخش Realtime Database ← Rules را روی read/write: true بگذارید."
+    : (e && e.message && /[\u0600-\u06FF]/.test(e.message) ? e.message : "ارتباط با پایگاه داده ناموفق بود: " + (e && e.message || e));
+
+  let connected = false;
+  const statusCbs = [];
+  onValue(ref(db, ".info/connected"), s => { connected = s.val() === true; statusCbs.forEach(f => f(connected)); });
+
+  const withTimeout = (p, ms) => new Promise((res, rej) => {
+    const t = setTimeout(() => rej(new Error("پاسخ سرور دیر شد. پیش از ثبت دوباره، فهرست حواله‌ها را در صرافی همگام بررسی کنید.")), ms);
+    p.then(v => { clearTimeout(t); res(v); }, e => { clearTimeout(t); rej(e); });
+  });
+
+  /* صف اجرا کننده: همان قالبی که صرافی همگام می‌نویسد و «اجرا کننده» می‌خواند */
+  const queueInfo = rec => {
+    const d = rec.data || {};
+    return { id: rec.id, ref: "HG-" + rec.id, sender: d.sender || "", senderFather: d.senderFather || "", receiver: d.receiver || "",
+      father: d.father || "", phone: d.phone || "", nid: d.nid || "", origin: d.origin || "", destination: d.destination || "",
+      address: d.address || "", note: d.note || "", amount: rec.amount, currency: rec.currency, paid: 0, day: rec.day || "",
+      by: rec.created_by || "", revision: rec.revision || 0, cancelled: rec.cancelled ? 1 : 0 };
+  };
+  async function pushQueue(rec) {
+    for (let i = 0; i < 2; i++) {
+      try { await update(ref(db, "executor"), { ["queue/" + rec.id + "/info"]: queueInfo(rec) }); return true; }
+      catch (e) { console.warn("executor queue write failed", e); }
+    }
+    return false;
+  }
+  async function ensureQueued(id) {
+    const t = await get(ref(db, BASE + "transfers/" + id));
+    const rec = metaJ({ x: t.val() }, "x");
+    if (!rec) return false;
+    const q = await get(ref(db, "executor/queue/" + id + "/info"));
+    return q.exists() ? true : pushQueue(rec);
+  }
+
+  /* ثبت حواله: شماره از شمارندهٔ مشترک و با تراکنش گرفته می‌شود تا دو دستگاه هرگز یک شماره نگیرند */
+  async function createTransferInner({ token, direction, currency, amount, data, day, created_by }) {
+    if (!connected) throw new Error("اینترنت قطع است؛ حواله ثبت نشد. اتصال را بررسی و دوباره تلاش کنید.");
+
+    const reqKey = BASE + "transferRequests/" + sk(token);
+    const prev = await get(ref(db, reqKey));
+    if (prev.exists()) {                                  /* همین درخواست قبلاً ثبت شده */
+      const r = metaJ({ x: prev.val() }, "x");
+      if (r && r.transfer) return { id: r.transfer, reused: true, queued: await ensureQueued(r.transfer).catch(() => false) };
+    }
+
+    for (let attempt = 0; attempt < 30; attempt++) {
+      let id = 0, auditId = 0;
+      await runTransaction(ref(db, BASE + "meta/seq"), cur => {
+        const seq = { records: 1, transfers: 1, events: 1, audit: 0, counts: 1 };
+        try { if (cur && typeof cur.j === "string") Object.assign(seq, JSON.parse(cur.j)); } catch {}
+        id = Math.max(1, num(seq.transfers));
+        auditId = num(seq.audit) + 1;
+        seq.transfers = id + 1; seq.audit = auditId;
+        return { j: canon(seq) };
+      });
+
+      const rec = { id, direction, currency, amount, data, day, approved: 0, cancelled: 0, created_by, revision: 0 };
+      const claim = await runTransaction(ref(db, BASE + "transfers/" + id), cur => cur ? undefined : { j: canon(rec) });
+      if (!claim.committed) continue;                     /* این شماره قبلاً گرفته شده بود؛ شمارهٔ بعدی */
+
+      try { await update(ref(db, BASE.slice(0, -1)), { ["transferRequests/" + sk(token)]: { j: canon({ token, transfer: id }) } }); }
+      catch (e) { console.warn("transferRequests write failed", e); }
+      try {
+        for (let a = auditId; a < auditId + 10; a++) {
+          const r = await runTransaction(ref(db, BASE + "audit/" + a),
+            cur => cur ? undefined : { j: canon({ id: a, actor: created_by, action: "transfer", stamp: new Date().toISOString() }) });
+          if (r.committed) break;
+        }
+      } catch (e) { console.warn("audit write failed", e); }
+      const queued = await pushQueue(rec);
+      return { id, reused: false, queued };
+    }
+    throw new Error("شمارهٔ حواله تعیین نشد. دوباره تلاش کنید.");
+  }
+
+  const createTransfer = async p => {
+    try { return await withTimeout(createTransferInner(p), 20000); }
+    catch (e) { throw new Error(friendly(e)); }
+  };
+
+  window.__cloudOk({
+    createTransfer,
+    friendly,
+    onStatus(cb) { statusCbs.push(cb); cb(connected); },
+    watchMeta(cb, onErr) {
+      onValue(ref(db, BASE + "meta"), s => {
+        const v = s.val() || {};
+        cb({ seq: metaJ(v, "seq"), settings: metaJ(v, "settings") || {} });
+      }, onErr);
+    }
+  });
+} catch (e) {
+  console.error(e);
+  window.__cloudFail(e);
+}
+</script>
+<script src="telegram-client.js"></script>
+</body>
+</html>

@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اجرا کننده · صرافی همگام</title>
+<style>
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: local("Vazirmatn"), local("Vazir"), local("Tahoma");
+}
+:root {
+  --primary: #059669;
+  --primary-2: #10b981;
+  --primary-3: #34d399;
+  --primary-hover: #047857;
+  --primary-soft: rgba(5, 150, 105, 0.08);
+  --primary-glow: rgba(5, 150, 105, 0.30);
+  --sidebar: #0F172A;
+  --sidebar-2: #111f38;
+  --sidebar-hover: #1e293b;
+  --bg: #F8FAFC;
+  --bg-2: #f1f5f9;
+  --card: #FFFFFF;
+  --text: #0F172A;
+  --secondary: #64748B;
+  --tertiary: #94a3b8;
+  --border: #E2E8F0;
+  --border-soft: #eef2f7;
+  --success: #16A34A;
+  --danger: #DC2626;
+  --warning: #F59E0B;
+  --info: #2563EB;
+  --commission: #7C3AED;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.14);
+  --shadow-glow: 0 8px 24px var(--primary-glow);
+  --font: "Vazirmatn", "Vazir", Tahoma, system-ui, sans-serif;
+  --ease: cubic-bezier(.22,.8,.3,1);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14.5px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-image:
+    radial-gradient(1200px 600px at 8% -10%, rgba(5, 150, 105, 0.06), transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, rgba(124, 58, 237, 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+button, input, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+::selection { background: rgba(5, 150, 105, 0.20); }
+
+/* ============ Auth & Loading ============ */
+.center {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.center::before, .center::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 0;
+}
+.center::before {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(5,150,105,.18), transparent 70%);
+  top: -120px; right: -120px;
+}
+.center::after {
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(124,58,237,.14), transparent 70%);
+  bottom: -100px; left: -100px;
+}
+.box {
+  position: relative;
+  z-index: 1;
+  width: 100%; max-width: 440px;
+  background: var(--card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-xl);
+  padding: 40px 36px 36px;
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(15,23,42,0.02);
+  animation: rise .5s var(--ease) both;
+  overflow: hidden;
+}
+.box::before {
+  content: "";
+  position: absolute; top: 0; right: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-3), var(--commission));
+}
+.box::after {
+  content: "";
+  position: absolute; top: -60px; right: -60px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(5,150,105,.10), transparent 70%);
+  pointer-events: none;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+.box .brand { display: flex; align-items: center; gap: 13px; margin-bottom: 28px; position: relative; z-index: 1; }
+.box .brand .logo {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  display: grid; place-items: center; color: #fff;
+  box-shadow: 0 8px 22px var(--primary-glow), inset 0 1px 0 rgba(255,255,255,.25);
+  flex-shrink: 0;
+  position: relative;
+}
+.box .brand .logo::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,.18), transparent 60%);
+  pointer-events: none;
+}
+.box .brand .logo svg { width: 24px; height: 24px; position: relative; z-index: 1; }
+.box .brand .bt { font-size: 12.5px; color: var(--secondary); line-height: 1.35; }
+.box .brand .bt b { display: block; font-size: 16.5px; color: var(--text); font-weight: 800; letter-spacing: -0.4px; }
+.box h1 { margin: 0 0 6px; font-size: 21px; font-weight: 800; letter-spacing: -0.5px; position: relative; z-index: 1; }
+.box p { margin: 0 0 26px; color: var(--secondary); font-size: 13.5px; position: relative; z-index: 1; }
+label { display: block; font-size: 12.5px; color: var(--secondary); margin: 16px 0 6px; font-weight: 500; }
+input, textarea {
+  width: 100%; padding: 12px 14px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: #fbfcfe; outline: none;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+}
+input::placeholder, textarea::placeholder { color: #a3b0c2; }
+input:hover, textarea:hover { border-color: #cbd5e1; }
+input:focus, textarea:focus { border-color: var(--primary); background: var(--card); box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.10); }
+.btn {
+  border: 1px solid var(--border); background: var(--card);
+  padding: 9px 16px; border-radius: 12px; cursor: pointer;
+  font-size: 13.5px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: all .18s var(--ease); white-space: nowrap;
+}
+.btn svg { width: 16px; height: 16px; }
+.btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn.pri {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  border-color: transparent; color: #fff;
+  box-shadow: 0 6px 18px var(--primary-glow), inset 0 1px 0 rgba(255,255,255,.18);
+  position: relative;
+  overflow: hidden;
+}
+.btn.pri::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,.18), transparent);
+  transform: translateX(-100%);
+  transition: transform .55s var(--ease);
+}
+.btn.pri:hover::before { transform: translateX(100%); }
+.btn.pri:hover { background: linear-gradient(135deg, var(--primary-hover), var(--primary)); color: #fff; box-shadow: 0 8px 24px var(--primary-glow); }
+.btn.full { width: 100%; margin-top: 22px; padding: 13px; justify-content: center; font-size: 14px; border-radius: 13px; }
+.btn:disabled { opacity: .55; cursor: wait; }
+.err { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 20px; }
+
+/* ============ App layout ============ */
+.app-layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 280px; background: var(--sidebar); color: #e2e8f0;
+  display: flex; flex-direction: column; flex-shrink: 0;
+  position: sticky; top: 0; height: 100vh;
+  background-image:
+    radial-gradient(600px 300px at 0% 0%, rgba(5, 150, 105, 0.22), transparent 60%),
+    radial-gradient(500px 300px at 100% 100%, rgba(124, 58, 237, 0.14), transparent 60%);
+  border-left: 1px solid rgba(255,255,255,.05);
+  overflow: hidden;
+}
+.sidebar::after {
+  content: "";
+  position: absolute; top: 0; bottom: 0; right: 0;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(5,150,105,.5), transparent 40%, rgba(124,58,237,.35));
+  pointer-events: none;
+}
+.sidebar-header {
+  padding: 26px 22px 20px; border-bottom: 1px solid rgba(255,255,255,.07);
+  display: flex; align-items: center; gap: 12px;
+  position: relative; z-index: 1;
+}
+.sidebar-header .logo {
+  width: 46px; height: 46px; border-radius: 13px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  display: grid; place-items: center; color: #fff; flex-shrink: 0;
+  box-shadow: 0 8px 22px var(--primary-glow), inset 0 1px 0 rgba(255,255,255,.22);
+  position: relative;
+}
+.sidebar-header .logo::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,.20), transparent 60%);
+  pointer-events: none;
+}
+.sidebar-header .logo svg { width: 24px; height: 24px; position: relative; z-index: 1; }
+.sidebar-header h2 { margin: 0; font-size: 16.5px; font-weight: 800; color: #fff; letter-spacing: -0.4px; }
+.sidebar-header p { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
+.sidebar-nav {
+  padding: 16px 12px; display: flex; flex-direction: column; gap: 4px;
+  flex: 1; overflow-y: auto; position: relative; z-index: 1;
+}
+.nav-label {
+  font-size: 10.5px; font-weight: 700; color: #64748b;
+  text-transform: uppercase; letter-spacing: .12em; padding: 14px 12px 7px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 11px; width: 100%; text-align: right;
+  padding: 11px 12px; border: none; background: transparent; color: #cbd5e1;
+  border-radius: 11px; cursor: pointer; font-size: 13.5px; font-weight: 500;
+  transition: background .18s, color .18s, transform .18s; position: relative;
+}
+.nav-item svg { width: 18px; height: 18px; flex-shrink: 0; transition: transform .2s var(--ease); }
+.nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+.nav-item:hover svg { transform: scale(1.08); }
+.nav-item.on {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  box-shadow: 0 8px 20px var(--primary-glow), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.nav-item.on::before {
+  content: "";
+  position: absolute; right: 0; top: 20%; bottom: 20%;
+  width: 3px; border-radius: 3px;
+  background: #fff;
+  opacity: .9;
+}
+.nav-item .badge {
+  margin-right: auto; font-size: 11px; background: rgba(255,255,255,.16);
+  color: #fff; padding: 1px 8px; border-radius: 99px; font-weight: 700;
+  min-width: 22px; text-align: center; font-variant-numeric: tabular-nums;
+}
+.nav-item.on .badge { background: rgba(255,255,255,.28); }
+.sidebar-footer {
+  padding: 12px 12px 18px; border-top: 1px solid rgba(255,255,255,.07);
+  display: flex; flex-direction: column; gap: 4px;
+  position: relative; z-index: 1;
+}
+.who {
+  display: flex; align-items: center; gap: 11px; padding: 12px; margin-bottom: 6px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 13px; font-size: 13px;
+  backdrop-filter: blur(6px);
+}
+.who .avatar {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff; display: grid; place-items: center;
+  font-weight: 800; font-size: 14px; flex-shrink: 0;
+  box-shadow: 0 6px 16px var(--primary-glow), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.who .meta { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.who .meta b { color: #fff; font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who .meta small { color: #94a3b8; font-size: 11px; display: flex; align-items: center; gap: 5px; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #64748b; transition: background .2s, box-shadow .2s; }
+.dot.on { background: var(--success); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 3px rgba(22,163,74,.22); } 50% { box-shadow: 0 0 0 5px rgba(22,163,74,.10); } }
+
+/* ============ Content ============ */
+.content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.topbar {
+  background: rgba(255,255,255,.78);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 16px 28px; display: flex; align-items: center; gap: 16px;
+  flex-wrap: wrap; position: sticky; top: 0; z-index: 10;
+}
+.topbar .title-wrap { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 140px; }
+.topbar h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.5px; }
+.topbar .title-wrap small { color: var(--secondary); font-size: 12px; }
+.search-wrap { position: relative; flex: 1; max-width: 340px; min-width: 180px; }
+.search-wrap svg { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--secondary); pointer-events: none; transition: color .15s; }
+.search-wrap:focus-within svg { color: var(--primary); }
+.topbar input { padding-right: 40px; background: #fbfcfe; border-radius: 12px; }
+main { padding: 28px; flex: 1; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 26px; }
+.stat {
+  background: var(--card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: var(--shadow); display: flex; align-items: center; gap: 15px;
+  transition: box-shadow .3s var(--ease), transform .3s var(--ease), border-color .3s;
+  position: relative; overflow: hidden;
+  isolation: isolate;
+}
+.stat::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(5,150,105,0), rgba(5,150,105,0));
+  transition: background .3s; z-index: -1;
+}
+.stat:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: transparent; }
+.stat:hover::before { background: linear-gradient(135deg, rgba(5,150,105,.04), rgba(124,58,237,.03)); }
+.stat .ic {
+  width: 50px; height: 50px; border-radius: 14px;
+  display: grid; place-items: center; flex-shrink: 0;
+  position: relative;
+  transition: transform .3s var(--ease);
+}
+.stat:hover .ic { transform: scale(1.08) rotate(-4deg); }
+.stat .ic svg { width: 22px; height: 22px; position: relative; z-index: 1; }
+.stat b { display: block; font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--secondary); font-size: 12.5px; margin-top: 2px; display: block; }
+.ic-p { background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(37, 99, 235, 0.06)); color: var(--info); }
+.ic-w { background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0.06)); color: var(--warning); }
+.ic-e { background: linear-gradient(135deg, rgba(220, 38, 38, 0.14), rgba(220, 38, 38, 0.06)); color: var(--danger); }
+.ic-d { background: linear-gradient(135deg, rgba(22, 163, 74, 0.14), rgba(22, 163, 74, 0.06)); color: var(--success); }
+
+/* Table */
+.table-card {
+  background: var(--card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden;
+}
+.table-head {
+  padding: 16px 22px; border-bottom: 1px solid var(--border-soft);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+  background: linear-gradient(180deg, #fbfcfe, #fff);
+}
+.table-head b { font-size: 14px; font-weight: 700; letter-spacing: -0.2px; }
+.table-head .count {
+  font-size: 12px; color: var(--secondary); background: #f1f5f9;
+  padding: 2px 11px; border-radius: 99px; font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 880px; }
+th, td { padding: 15px 20px; text-align: right; border-bottom: 1px solid var(--border-soft); white-space: nowrap; vertical-align: middle; }
+th { font-size: 11px; color: var(--secondary); font-weight: 700; background: #fafbfd; letter-spacing: .06em; text-transform: uppercase; }
+td { font-size: 13.5px; }
+tr:last-child td { border-bottom: 0; }
+tbody tr { transition: background .15s; }
+tbody tr:hover td { background: #f9fbfd; }
+.cell-ref { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cell-ref .chip {
+  display: inline-block; padding: 3px 10px; background: #f1f5f9;
+  border-radius: 8px; font-size: 12.5px; border: 1px solid var(--border-soft);
+}
+.cell-route { color: var(--secondary); font-size: 13px; }
+.cell-route .arrow { color: #cbd5e1; margin: 0 5px; font-weight: 700; }
+.cell-route b { color: var(--text); font-weight: 500; }
+.cell-money { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: -0.3px; }
+.row-actions { display: flex; gap: 7px; justify-content: flex-end; }
+.row-actions .btn { padding: 6px 12px; font-size: 12.5px; border-radius: 10px; }
+.empty {
+  padding: 70px 24px; text-align: center; color: var(--secondary);
+  font-size: 14px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.empty .empty-ic {
+  width: 72px; height: 72px; border-radius: 20px;
+  background: linear-gradient(135deg, #f1f5f9, #e8eef5);
+  display: grid; place-items: center; color: #94a3b8;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.8), 0 4px 12px rgba(15,23,42,.04);
+}
+.empty .empty-ic svg { width: 32px; height: 32px; }
+.empty b { color: var(--text); font-weight: 700; font-size: 15px; display: block; letter-spacing: -0.2px; }
+.empty span { font-size: 13px; max-width: 340px; line-height: 1.7; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 99px; font-size: 11.5px;
+  font-weight: 700; border: 1px solid transparent; white-space: nowrap;
+}
+.tag::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.6);
+}
+.t-p { color: var(--info); background: rgba(37, 99, 235, 0.08); border-color: rgba(37,99,235,.14); }
+.t-w { color: var(--warning); background: rgba(245, 158, 11, 0.10); border-color: rgba(245,158,11,.18); }
+.t-o { color: var(--success); background: rgba(22, 163, 74, 0.10); border-color: rgba(22,163,74,.18); }
+.t-e { color: var(--danger); background: rgba(220, 38, 38, 0.09); border-color: rgba(220,38,38,.16); }
+.t-c { color: var(--secondary); background: #f1f5f9; border-color: var(--border); }
+
+/* Dialog */
+dialog {
+  border: none; border-radius: var(--radius-xl); background: var(--card);
+  color: var(--text); padding: 0; width: min(570px, 94vw);
+  box-shadow: var(--shadow-lg); max-height: 92vh; overflow: hidden;
+  animation: dlgIn .32s var(--ease);
+}
+@keyframes dlgIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+dialog::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+dialog .dlg-head {
+  padding: 22px 26px; border-bottom: 1px solid var(--border-soft);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: linear-gradient(180deg, #fbfcfe, #fff);
+  position: relative;
+}
+dialog .dlg-head::after {
+  content: ""; position: absolute; bottom: -1px; right: 26px; left: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(5,150,105,.25), transparent);
+}
+dialog .dlg-head h3 {
+  margin: 0; font-size: 17px; font-weight: 800;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  letter-spacing: -0.4px;
+}
+dialog .dlg-body { padding: 26px; max-height: 62vh; overflow-y: auto; }
+dialog .dlg-foot {
+  padding: 18px 26px; border-top: 1px solid var(--border-soft);
+  display: flex; gap: 10px; justify-content: flex-start; flex-wrap: wrap;
+  background: #fafbfd;
+}
+.x-close {
+  width: 36px; height: 36px; border-radius: 10px; border: none;
+  background: transparent; color: var(--secondary); cursor: pointer;
+  display: grid; place-items: center;
+  transition: background .2s, color .2s, transform .25s var(--ease);
+  flex-shrink: 0;
+}
+.x-close:hover { background: #f1f5f9; color: var(--text); transform: rotate(90deg); }
+.x-close svg { width: 18px; height: 18px; }
+
+.kv {
+  display: grid; grid-template-columns: 138px 1fr; gap: 1px; font-size: 13.5px;
+  border-radius: 13px; overflow: hidden; border: 1px solid var(--border-soft);
+  margin-bottom: 4px; background: var(--border-soft);
+}
+.kv > * { padding: 12px 15px; }
+.kv span {
+  color: var(--secondary); font-size: 12.5px; background: #fafbfd;
+  font-weight: 500;
+}
+.kv div { background: var(--card); }
+.kv div.mono { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+.row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+
+#toast {
+  position: fixed; bottom: 30px; left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--sidebar); color: #fff; padding: 14px 24px;
+  border-radius: 14px; font-size: 13.5px; z-index: 100; max-width: 90vw;
+  box-shadow: var(--shadow-lg); opacity: 0;
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+  pointer-events: none;
+  display: flex; align-items: center; gap: 11px;
+  border: 1px solid rgba(255,255,255,.08);
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#toast::before {
+  content: ""; display: inline-block; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--primary); flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(5,150,105,.30);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #d3dbe6; border-radius: 99px;
+  border: 3px solid var(--bg);
+  transition: background .2s;
+}
+::-webkit-scrollbar-thumb:hover { background: #b6c2d3; }
+
+@media (max-width: 860px) {
+  .sidebar { width: 80px; }
+  .sidebar-header { justify-content: center; padding: 20px 12px; }
+  .sidebar-header .logo { width: 42px; height: 42px; }
+  .sidebar-header .bt, .nav-item span, .nav-item .badge, .nav-label, .who .meta { display: none; }
+  .nav-item { justify-content: center; padding: 12px; }
+  .nav-item.on::before { display: none; }
+  .who { justify-content: center; padding: 10px; }
+  .topbar { padding: 14px 16px; }
+  main { padding: 16px; }
+  th, td { padding: 12px 14px; }
+  .table-head { padding: 14px 16px; }
+  dialog .dlg-head { padding: 18px 20px; }
+  dialog .dlg-body { padding: 20px; }
+  dialog .dlg-foot { padding: 16px 20px; }
+}
+</style>
+</head>
+<body>
+
+<section id="authView" class="center" hidden>
+  <div class="box">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg></div>
+      <div class="bt"><b>صرافی همگام</b>اجرا کننده</div>
+    </div>
+    <h1 id="authTitle">ورود اجرا کننده</h1>
+    <p id="authSub"></p>
+    <label for="u">نام کاربری</label>
+    <input id="u" autocomplete="username" placeholder="نام کاربری خود را وارد کنید">
+    <label for="p">رمز عبور</label>
+    <input id="p" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div id="p2wrap" hidden>
+      <label for="p2">تکرار رمز عبور</label>
+      <input id="p2" type="password" autocomplete="new-password" placeholder="••••••••">
+    </div>
+    <div class="err" id="authErr"></div>
+    <button class="btn pri full" id="authBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      <span>ورود</span>
+    </button>
+  </div>
+</section>
+
+<section id="loadView" class="center">
+  <div class="box">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg></div>
+      <div class="bt"><b>صرافی همگام</b>اجرا کننده</div>
+    </div>
+    <h1>در حال اتصال…</h1>
+    <p id="loadMsg">در حال اتصال به پایگاه داده…</p>
+  </div>
+</section>
+
+<section id="appView" hidden>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg></div>
+        <div class="bt" style="line-height:1.25">
+          <h2>اجرا کننده</h2>
+          <p>صرافی همگام</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-label">حواله‌ها</div>
+        <button class="nav-item on" data-f="pending">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>در صف اجرا</span>
+        </button>
+        <button class="nav-item" data-f="attention">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>در انتظار / خطا</span>
+        </button>
+        <button class="nav-item" data-f="done">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>اجرا شده</span>
+        </button>
+        <button class="nav-item" data-f="all">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>همه</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="who">
+          <div class="avatar" id="whoAvatar">ا</div>
+          <div class="meta">
+            <b id="whoName"></b>
+            <small><i class="dot" id="dot"></i><span id="whoStatus">آفلاین</span></small>
+          </div>
+        </div>
+        <button class="nav-item" id="pwBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          <span>تغییر رمز</span>
+        </button>
+        <button class="nav-item" id="outBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>خروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <div class="title-wrap">
+          <h2>حواله‌ها</h2>
+          <small>مدیریت و اجرای حواله‌های ارزی</small>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="q" placeholder="جستجو: شماره، فرستنده، گیرنده…">
+        </div>
+      </header>
+      <main>
+        <div class="stats">
+          <div class="stat">
+            <div class="ic ic-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><b id="sPend">0</b><span>در صف اجرا</span></div>
+          </div>
+          <div class="stat">
+            <div class="ic ic-w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></div>
+            <div><b id="sWait">0</b><span>در انتظار ثبت در سیستم اصلی</span></div>
+          </div>
+          <div class="stat">
+            <div class="ic ic-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div><b id="sErr">0</b><span>نیازمند توجه</span></div>
+          </div>
+          <div class="stat">
+            <div class="ic ic-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <div><b id="sDone">0</b><span>اجرا شده</span></div>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-head">
+            <b>فهرست حواله‌ها</b>
+            <span class="count" id="rowCount">۰ مورد</span>
+          </div>
+          <div class="wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>شماره</th>
+                  <th>فرستنده</th>
+                  <th>گیرنده</th>
+                  <th>مسیر</th>
+                  <th>مبلغ</th>
+                  <th>تاریخ ثبت</th>
+                  <th>وضعیت</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="empty" hidden></div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<dialog id="dlg"></dialog>
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAgMUhnELaUvF83bGIiW5mNtvDCVi-wOE4",
+  authDomain: "hamgam-srafi.firebaseapp.com",
+  databaseURL: "https://hamgam-srafi-default-rtdb.firebaseio.com",
+  projectId: "hamgam-srafi",
+  storageBucket: "hamgam-srafi.firebasestorage.app",
+  messagingSenderId: "766857243250",
+  appId: "1:766857243250:web:9423eed00ed5d9c06470eb"
+};
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const CUR = { AFN: "افغانی", USD: "دالر", EUR: "یورو", IRT: "تومان", IRR: "ریال ایران", PKR: "کلدار", AED: "درهم", SAR: "ریال سعودی", TRY: "لیر ترکیه" };
+const nf = new Intl.NumberFormat("fa-AF", { maximumFractionDigits: 2 });
+const money = (m, c) => nf.format((m || 0) / 100) + " " + (CUR[c] || c || "");
+const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kabul" }).format(new Date());
+
+let toastT;
+const toast = m => {
+  const t = $("toast");
+  t.textContent = m;
+  t.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove("show"), 4200);
+};
+
+const db = getDatabase(initializeApp(firebaseConfig));
+const root = ref(db, "executor");
+let account, queue = {}, user = null, filter = "pending", loaded = { account: false, queue: false }, seenIds = null, connected = false;
+
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+const unhex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+async function hashPw(pw, saltHex) {
+  if (!globalThis.crypto?.subtle) throw new Error("این مرورگر/آدرس از رمزنگاری پشتیبانی نمی‌کند. برنامه را از https یا localhost باز کنید.");
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: unhex(saltHex), iterations: 150000 }, k, 256));
+}
+const newSalt = () => hex(crypto.getRandomValues(new Uint8Array(16)));
+
+const SKEY = "hamgam_exec_session";
+function loadSession() { try { const s = JSON.parse(sessionStorage.getItem(SKEY) || "null"); if (s && Date.now() - s.t < 8 * 3600e3) return s.u; } catch {} return null; }
+function saveSession(u) { try { u ? sessionStorage.setItem(SKEY, JSON.stringify({ u, t: Date.now() })) : sessionStorage.removeItem(SKEY); } catch {} }
+
+onValue(ref(db, ".info/connected"), s => {
+  connected = s.val() === true;
+  $("dot").classList.toggle("on", connected);
+  $("whoStatus").textContent = connected ? "آنلاین" : "آفلاین";
+});
+onValue(ref(db, "executor/account"), s => { account = s.val(); loaded.account = true; route(); }, fail);
+onValue(ref(db, "executor/queue"), s => {
+  queue = s.val() || {}; loaded.queue = true;
+  const ids = Object.keys(queue);
+  if (seenIds && user) {
+    const fresh = ids.filter(i => !seenIds.has(i) && statusOf(queue[i]).k === "pending");
+    if (fresh.length) toast(fresh.length + " حوالهٔ جدید به صف اجرا اضافه شد.");
+  }
+  seenIds = new Set(ids);
+  route();
+}, fail);
+function fail(e) {
+  const denied = /permission/i.test((e.code || "") + (e.message || ""));
+  $("loadMsg").textContent = denied ? "دسترسی به پایگاه داده رد شد. Rules در Realtime Database را بررسی کنید." : "اتصال ناموفق بود: " + (e.message || e);
+  $("loadView").hidden = false; $("authView").hidden = true; $("appView").hidden = true;
+}
+setTimeout(() => { if (!(loaded.account && loaded.queue)) $("loadMsg").textContent = "اتصال برقرار نشد. اینترنت را بررسی کنید."; }, 15000);
+
+let mode = "login", failCount = 0, lockUntil = 0;
+function route() {
+  if (!(loaded.account && loaded.queue)) return;
+  $("loadView").hidden = true;
+  if (!account) { mode = "setup"; user = null; showAuth(); return; }
+  if (!user) user = loadSession() === account.username ? account.username : null;
+  if (!user) { mode = "login"; showAuth(); return; }
+  $("authView").hidden = true; $("appView").hidden = false;
+  $("whoName").textContent = user;
+  $("whoAvatar").textContent = user.slice(0, 1);
+  render();
+}
+function showAuth() {
+  $("appView").hidden = true; $("authView").hidden = false;
+  const setup = mode === "setup";
+  $("authTitle").textContent = setup ? "ساخت حساب اجرا کننده" : "ورود اجرا کننده";
+  $("authSub").textContent = setup ? "هنوز حسابی ساخته نشده است. نام کاربری و رمز دلخواه را تعیین کنید." : "برای دیدن و اجرای حواله‌ها وارد شوید.";
+  $("p2wrap").hidden = !setup; $("authBtn").querySelector("span").textContent = setup ? "ساخت حساب و ورود" : "ورود";
+  $("p").autocomplete = setup ? "new-password" : "current-password";
+}
+async function submitAuth() {
+  const u = $("u").value.trim(), p = $("p").value, err = $("authErr"); err.textContent = "";
+  const btn = $("authBtn"); btn.disabled = true;
+  try {
+    if (mode === "setup") {
+      if (u.length < 3) throw new Error("نام کاربری حداقل ۳ حرف باشد.");
+      if (p.length < 8) throw new Error("رمز عبور حداقل ۸ کاراکتر باشد.");
+      if (p !== $("p2").value) throw new Error("تکرار رمز با رمز یکسان نیست.");
+      const salt = newSalt();
+      await update(root, { account: { username: u, salt, hash: await hashPw(p, salt), created: Date.now() } });
+      user = u; saveSession(u); $("p").value = $("p2").value = ""; route();
+    } else {
+      if (Date.now() < lockUntil) throw new Error("چند تلاش ناموفق. " + Math.ceil((lockUntil - Date.now()) / 1000) + " ثانیه صبر کنید.");
+      const ok = u === account.username && (await hashPw(p, account.salt)) === account.hash;
+      if (!ok) { if (++failCount >= 5) { lockUntil = Date.now() + 60000; failCount = 0; } throw new Error("نام کاربری یا رمز عبور اشتباه است."); }
+      failCount = 0; user = u; saveSession(u); $("p").value = ""; route();
+    }
+  } catch (e) { err.textContent = e.message || String(e); }
+  btn.disabled = false;
+}
+$("authBtn").onclick = submitAuth;
+["u", "p", "p2"].forEach(i => $(i).addEventListener("keydown", e => e.key === "Enter" && submitAuth()));
+$("outBtn").onclick = () => { user = null; saveSession(null); route(); };
+
+function statusOf(q) {
+  const i = q.info || {}, ex = q.exec, res = q.result;
+  if (i.cancelled) return { k: "cancelled", t: "لغو شده", c: "t-c" };
+  if (ex && ex.status === "executed") {
+    if (res && res.for === ex.at) return res.applied ? { k: "done", t: "اجرا شد", c: "t-o" } : { k: "error", t: "خطا در ثبت", c: "t-e", msg: res.error };
+    return { k: "waiting", t: "در انتظار ثبت", c: "t-w" };
+  }
+  if ((i.paid || 0) >= i.amount) return { k: "done", t: "پرداخت شده", c: "t-o" };
+  return { k: "pending", t: "در صف اجرا", c: "t-p" };
+}
+const list = () => Object.values(queue).filter(q => q.info).sort((a, b) => b.info.id - a.info.id);
+
+const SVG = {
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+  inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>',
+  searchx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="8" x2="14" y2="14"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg>',
+  save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>'
+};
+
+function render() {
+  const all = list(), st = all.map(q => ({ q, s: statusOf(q) }));
+  const cnt = k => st.filter(x => x.s.k === k).length;
+  $("sPend").textContent = nf.format(cnt("pending"));
+  $("sWait").textContent = nf.format(cnt("waiting"));
+  $("sErr").textContent = nf.format(cnt("error"));
+  $("sDone").textContent = nf.format(cnt("done"));
+  const pend = cnt("pending");
+  document.title = (pend ? "(" + pend + ") " : "") + "اجرا کننده · صرافی همگام";
+  document.querySelectorAll(".nav-item[data-f]").forEach(c => c.classList.toggle("on", c.dataset.f === filter));
+  const term = $("q").value.trim().toLowerCase();
+  const match = ({ q, s }) => {
+    if (filter === "pending" && s.k !== "pending") return false;
+    if (filter === "attention" && !["waiting", "error"].includes(s.k)) return false;
+    if (filter === "done" && s.k !== "done") return false;
+    if (!term) return true;
+    const i = q.info;
+    return [i.ref, i.sender, i.receiver, i.origin, i.destination, i.phone].join(" ").toLowerCase().includes(term);
+  };
+  const rows = st.filter(match);
+  $("rowCount").textContent = nf.format(rows.length) + " مورد";
+  $("rows").innerHTML = rows.map(({ q, s }) => {
+    const i = q.info, canExec = s.k === "pending" || s.k === "error";
+    return `<tr>
+      <td class="cell-ref"><span class="chip">${esc(i.ref)}</span></td>
+      <td>${esc(i.sender)}</td>
+      <td>${esc(i.receiver)}</td>
+      <td class="cell-route"><b>${esc(i.origin)}</b><span class="arrow">←</span>${esc(i.destination)}</td>
+      <td class="cell-money">${esc(money(i.amount - (i.paid || 0), i.currency))}</td>
+      <td>${esc(i.day)}</td>
+      <td><span class="tag ${s.c}">${esc(s.t)}</span></td>
+      <td>
+        <div class="row-actions">
+          <button class="btn" data-d="${i.id}">${SVG.eye}جزئیات</button>
+          ${canExec ? `<button class="btn pri" data-x="${i.id}">${SVG.play}${s.k === "error" ? "اجرای مجدد" : "اجرا"}</button>` : ""}
+        </div>
+      </td>
+    </tr>`;
+  }).join("");
+  $("empty").hidden = rows.length > 0;
+  $("empty").innerHTML = filter === "pending"
+    ? `<div class="empty-ic">${SVG.inbox}</div><b>صف اجرا خالی است</b><span>حواله‌های وارده جدید به‌صورت خودکار در این بخش نمایش داده می‌شوند.</span>`
+    : `<div class="empty-ic">${SVG.searchx}</div><b>موردی یافت نشد</b><span>فیلتر یا عبارت جستجو را تغییر دهید.</span>`;
+}
+$("q").oninput = render;
+document.querySelectorAll(".nav-item[data-f]").forEach(c => c.onclick = () => { filter = c.dataset.f; render(); });
+$("rows").onclick = e => {
+  const d = e.target.closest("[data-d]"), x = e.target.closest("[data-x]");
+  if (d) detail(d.dataset.d); else if (x) execDialog(x.dataset.x);
+};
+
+function kv(i) {
+  const rows = [["شماره", i.ref], ["فرستنده", i.sender], ["پدر فرستنده", i.senderFather], ["گیرنده", i.receiver], ["پدر گیرنده", i.father], ["تلفن", i.phone],
+    ["شمارهٔ تذکره", i.nid], ["مبدأ", i.origin], ["مقصد", i.destination], ["آدرس", i.address], ["مبلغ حواله", money(i.amount, i.currency)],
+    ["مانده برای اجرا", money(i.amount - (i.paid || 0), i.currency)], ["تاریخ ثبت", i.day], ["ثبت‌کننده", i.by], ["توضیحات", i.note]];
+  return `<div class="kv">${rows.filter(r => r[1]).map(r => `<span>${r[0]}</span><div>${esc(r[1])}</div>`).join("")}</div>`;
+}
+function open(html) {
+  $("dlg").innerHTML = html;
+  const d = $("dlg");
+  if (!d.open) d.showModal();
+}
+const closeDlg = () => $("dlg").close();
+function dlgShell(title, statusTag, body, foot) {
+  return `<div class="dlg-head"><h3>${title} ${statusTag || ""}</h3><button class="x-close" id="xTop" title="بستن">${SVG.x}</button></div>
+    <div class="dlg-body">${body}</div>
+    <div class="dlg-foot">${foot}</div>`;
+}
+function bindClose() {
+  const t = $("xTop"), c = $("cls");
+  if (t) t.onclick = closeDlg;
+  if (c) c.onclick = closeDlg;
+}
+function detail(id) {
+  const q = queue[id]; if (!q) return;
+  const s = statusOf(q), canExec = s.k === "pending" || s.k === "error";
+  const extra = s.msg ? `<p class="err" style="margin-top:12px">${esc(s.msg)}</p>` : "";
+  const foot = `${canExec ? `<button class="btn pri" id="goExec">${SVG.play}اجرای حواله</button>` : ""}<button class="btn" id="cls">بستن</button>`;
+  open(dlgShell(`جزئیات ${esc(q.info.ref)}`, `<span class="tag ${s.c}">${esc(s.t)}</span>`, kv(q.info) + extra, foot));
+  bindClose();
+  if (canExec) $("goExec").onclick = () => execDialog(id);
+}
+function execDialog(id) {
+  const q = queue[id]; if (!q) return;
+  const i = q.info;
+  const body = `${kv(i)}
+    <label for="xd" style="margin-top:18px">تاریخ اجرا</label><input id="xd" type="date" value="${today()}">
+    <label for="xn">توضیح (اختیاری)</label><textarea id="xn" rows="2" placeholder="در صورت نیاز توضیحی بنویسید"></textarea>
+    <p style="color:var(--secondary);font-size:12.5px;margin:14px 0 0;display:flex;gap:6px;align-items:flex-start">
+      ${SVG.info}
+      با تأیید، پرداخت کامل مبلغ به گیرنده ثبت و برای حسابداری سیستم اصلی ارسال می‌شود.
+    </p>`;
+  const foot = `<button class="btn pri" id="ok">${SVG.check}تأیید اجرا</button><button class="btn" id="cls">انصراف</button>`;
+  open(dlgShell(`اجرای ${esc(i.ref)}`, "", body, foot));
+  bindClose();
+  $("ok").onclick = async () => {
+    const b = $("ok"); b.disabled = true;
+    try {
+      await update(root, { ["queue/" + id + "/exec"]: { status: "executed", by: user, at: Date.now(), day: $("xd").value || today(), note: $("xn").value.trim().slice(0, 300) } });
+      void window.hawalaTelegram("executed",{id:Number(id)});
+      closeDlg();
+      toast("اجرای " + i.ref + " ثبت شد و برای سیستم اصلی ارسال شد.");
+    } catch (e) { b.disabled = false; toast("ثبت ناموفق بود: " + (e.message || e)); }
+  };
+}
+
+$("pwBtn").onclick = () => {
+  const body = `
+    <label for="o1">رمز فعلی</label><input id="o1" type="password" autocomplete="current-password" placeholder="••••••••">
+    <label for="o2">رمز جدید (حداقل ۸ کاراکتر)</label><input id="o2" type="password" autocomplete="new-password" placeholder="••••••••">
+    <label for="o3">تکرار رمز جدید</label><input id="o3" type="password" autocomplete="new-password" placeholder="••••••••">
+    <div class="err" id="pe"></div>`;
+  const foot = `<button class="btn pri" id="ok">${SVG.save}ذخیره</button><button class="btn" id="cls">انصراف</button>`;
+  open(dlgShell("تغییر رمز عبور", "", body, foot));
+  bindClose();
+  $("ok").onclick = async () => {
+    const pe = $("pe"); pe.textContent = "";
+    try {
+      if ((await hashPw($("o1").value, account.salt)) !== account.hash) throw new Error("رمز فعلی اشتباه است.");
+      const n = $("o2").value; if (n.length < 8) throw new Error("رمز جدید حداقل ۸ کاراکتر باشد.");
+      if (n !== $("o3").value) throw new Error("تکرار رمز جدید یکسان نیست.");
+      const salt = newSalt();
+      await update(root, { "account/salt": salt, "account/hash": await hashPw(n, salt) });
+      closeDlg();
+      toast("رمز عبور تغییر کرد.");
+    } catch (e) { pe.textContent = e.message || String(e); }
+  };
+};
+</script>
+<script src="telegram-client.js"></script>
+</body>
+</html>
